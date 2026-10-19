@@ -1,0 +1,76 @@
+.seccion-login {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: linear-gradient(180deg, var(--fondo-cuerpo) 0%, #071324 100%);
+    min-height: 75vh;
+}
+
+.tarjeta-login {
+    max-width: 450px;
+    margin: 0 auto;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-lg);
+    padding: 2.5rem;
+    box-shadow: var(--sombra-lg);
+}
+
+.encabezado-login h2 {
+    font-size: 1.5rem;
+    color: var(--texto-principal);
+    margin-bottom: 0.5rem;
+}
+
+.encabezado-login p {
+    font-size: 0.88rem;
+    color: var(--texto-atenuado);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.form-login { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.grupo-input { display: flex; flex-direction: column; gap: 0.4rem; text-align: left; }
+
+.grupo-input label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secundario);
+}
+
+.grupo-input input {
+    background-color: #071324;
+    border: 1px solid var(--borde);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radio-sm);
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.grupo-input input:focus { border-color: var(--primario); }
+
+.boton-ingresar {
+    background-color: var(--primario);
+    color: var(--fondo-cuerpo);
+    border: none;
+    padding: 0.9rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s ease;
+}
+
+.boton-ingresar:hover { background-color: var(--primario-hover); }
+
+.pie-login {
+    margin-top: 1.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--borde);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--texto-atenuado);
+}
+
+.pie-login a { color: var(--secundario); text-decoration: underline; font-weight: 600; }

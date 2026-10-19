@@ -3,26 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Auxilio NFC | TecNM Cd. Valles</title>
+    <title>Sistema de Auxilio NFC | TecNM Ciudad Valles</title>
 
-    <!-- ESTILOS MODULARES -->
     <link rel="stylesheet" href="css/estilos_global.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/hero.css">
-    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/encabezado.css">
+    <link rel="stylesheet" href="css/portada.css">
+    <link rel="stylesheet" href="css/pie_pagina.css">
 </head>
 <body>
 
     <?php
-        include 'apartados/header.php';
-        include 'apartados/hero.php';
-        include 'apartados/footer.php';
+        include 'apartados/encabezado.php';
+        include 'apartados/portada.php';
+        include 'apartados/pie_pagina.php';
     ?>
 
-    <!-- SCRIPTS MODULARES -->
-    <script src="js/js_global.js"></script>
-    <script src="js/header.js"></script>
-    <script src="js/hero.js"></script>
-    <script src="js/footer.js"></script>
+    <script src="js/portada.js"></script>
 </body>
 </html>

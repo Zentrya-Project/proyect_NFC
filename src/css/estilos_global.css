@@ -1,30 +1,69 @@
-/* VARIABLES GLOBALES */
+/* ==========================================================================
+   ESTILOS GLOBALES Y PALETA DARK TEAL ENHANCED
+   ========================================================================== */
+
 :root {
-    --primary: #d9534f;        /* Rojo de emergencia */
-    --primary-dark: #c9302c;
-    --secondary: #0275d8;      /* Azul institucional TecNM */
-    --bg-light: #f8f9fa;
-    --text-dark: #212529;
-    --text-muted: #6c757d;
-    --border-color: #e9ecef;
-    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Paleta Principal Dark Teal */
+    --fondo-cuerpo: #060d17;
+    --superficie: #0b192c;
+    --superficie-hover: #11223b;
+    --borde: #1e3a5f;
+    --borde-brillante: #00b4d8;
+    
+    /* Colores Acento y Textos */
+    --primario: #00b4d8;
+    --primario-hover: #90e0ef;
+    --secundario: #48cae4;
+    --texto-principal: #f8fafc;
+    --texto-atenuado: #94a3b8;
+    
+    /* Estados y Alertas */
+    --alerta-rojo: #ef4444;
+    --alerta-fondo: rgba(239, 68, 68, 0.12);
+    
+    /* Efectos Visuales */
+    --radio-sm: 8px;
+    --radio-md: 14px;
+    --radio-lg: 20px;
+    --sombra-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --sombra-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --sombra-glow: 0 0 25px rgba(0, 180, 216, 0.25);
+    --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
 }
 
 body {
-    font-family: var(--font-main);
-    background-color: var(--bg-light);
-    color: var(--text-dark);
+    background-color: var(--fondo-cuerpo);
+    color: var(--texto-principal);
     line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 
-.container {
+.contenedor {
     width: 90%;
     max-width: 1100px;
     margin: 0 auto;
+}
+
+/* Animación Suave Fade Up */
+.animar-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

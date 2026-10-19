@@ -1,0 +1,75 @@
+.seccion-escaner {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: linear-gradient(180deg, var(--fondo-cuerpo) 0%, #071324 100%);
+    min-height: 80vh;
+}
+
+.tarjeta-escaner {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--superficie);
+    border-radius: var(--radio-lg);
+    border: 1px solid var(--borde);
+    padding: 2rem;
+    box-shadow: var(--sombra-lg);
+    text-align: center;
+}
+
+.encabezado-escaner h2 {
+    color: var(--texto-principal);
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.encabezado-escaner p {
+    color: var(--texto-atenuado);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.6;
+}
+
+.contenedor-camara {
+    background-color: #071324;
+    border-radius: var(--radio-md);
+    border: 1px solid var(--borde);
+    padding: 1rem;
+    overflow: hidden;
+}
+
+/* Personalización del marco de html5-qrcode */
+#reader {
+    border: none !important;
+}
+
+#reader video {
+    border-radius: var(--radio-sm);
+    max-width: 100%;
+}
+
+#reader button {
+    background: var(--primario) !important;
+    color: var(--fondo-cuerpo) !important;
+    border: none !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 50px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    margin-top: 1rem !important;
+    transition: background 0.3s ease;
+}
+
+#reader button:hover {
+    background: var(--primario-hover) !important;
+}
+
+.instrucciones-escaner {
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--texto-atenuado);
+}
+
+.instrucciones-escaner a {
+    color: var(--secundario);
+    text-decoration: underline;
+}

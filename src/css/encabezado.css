@@ -1,0 +1,114 @@
+/* ==========================================================================
+   ENCABEZADO FLOTANTE CON EFECTO GLASSMORPHISM
+   ========================================================================== */
+
+.encabezado-principal {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11, 25, 44, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(30, 58, 95, 0.6);
+    padding: 0.9rem 0;
+    transition: var(--transicion);
+}
+
+.contenedor-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logotipo-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.icono-logotipo {
+    background: linear-gradient(135deg, var(--primario), #0077b6);
+    color: var(--fondo-cuerpo);
+    padding: 0.5rem;
+    border-radius: var(--radio-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(0, 180, 216, 0.3);
+}
+
+.texto-logotipo {
+    display: flex;
+    flex-direction: column;
+}
+
+.nombre-marca {
+    color: var(--texto-principal);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.nombre-marca strong {
+    color: var(--primario);
+}
+
+.subtitulo-marca {
+    color: var(--texto-atenuado);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Navegación */
+.menu-navegacion {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.enlace-nav {
+    color: var(--texto-atenuado);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radio-sm);
+    transition: var(--transicion);
+}
+
+.enlace-nav:hover, .enlace-nav.activo {
+    color: var(--primario);
+    background-color: rgba(0, 180, 216, 0.08);
+}
+
+.boton-nav-emergencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 180, 216, 0.12);
+    border: 1px solid rgba(0, 180, 216, 0.35);
+    color: var(--primario);
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transicion);
+}
+
+.boton-nav-emergencia:hover {
+    background: var(--primario);
+    color: var(--fondo-cuerpo);
+    box-shadow: var(--sombra-glow);
+}
+
+.indicador-pulso {
+    width: 7px;
+    height: 7px;
+    background-color: var(--primario);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--primario);
+}
