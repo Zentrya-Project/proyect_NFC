@@ -1,0 +1,222 @@
+/* ==========================================================================
+   ESTILOS DE FICHA MÉDICA DE EMERGENCIA (DARK TEAL / ALTA VISIBILIDAD)
+   ========================================================================== */
+
+.seccion-emergencia {
+    padding: clamp(2rem, 4vw, 3.5rem) 0;
+    min-height: 80vh;
+}
+
+.tarjeta-emergencia {
+    background-color: var(--superficie);
+    border: 2px solid var(--alerta-rojo);
+    border-radius: var(--radio-lg);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 0 35px rgba(239, 68, 68, 0.22);
+}
+
+/* Encabezado de alerta */
+.alerta-cabecera {
+    background-color: var(--alerta-fondo);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 1rem 1.2rem;
+    border-radius: var(--radio-md);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.icono-alerta {
+    font-size: 1.8rem;
+}
+
+.alerta-cabecera h2 {
+    color: #fca5a5;
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.alerta-cabecera p {
+    color: var(--texto-atenuado);
+    font-size: 0.82rem;
+    margin: 0;
+}
+
+/* Perfil del paciente */
+.perfil-paciente {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    margin-bottom: 2.2rem;
+}
+
+.foto-paciente {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--primario);
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(0, 180, 216, 0.3);
+    flex-shrink: 0;
+}
+
+.datos-principales h1 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    color: var(--texto-principal);
+    margin-bottom: 0.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.etiquetas-paciente {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.badge-edad, .badge-sangre {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.badge-edad {
+    background-color: rgba(0, 180, 216, 0.15);
+    color: var(--primario);
+    border: 1px solid rgba(0, 180, 216, 0.3);
+}
+
+.badge-sangre {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Botones de acción telefónica gigantes */
+.acciones-llamada {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 2.2rem;
+}
+
+.btn-llamada {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: var(--radio-md);
+    text-decoration: none;
+    transition: var(--transicion);
+    box-shadow: var(--sombra-sm);
+}
+
+.btn-llamada.tutor {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #ffffff;
+}
+
+.btn-llamada.emergencia-911 {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    color: #ffffff;
+}
+
+.btn-llamada:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-lg);
+    filter: brightness(1.1);
+}
+
+.btn-llamada:active {
+    transform: translateY(0);
+}
+
+.icono-btn {
+    font-size: 1.8rem;
+}
+
+.btn-llamada strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.btn-llamada small {
+    font-size: 0.78rem;
+    opacity: 0.9;
+    display: block;
+    margin-top: 0.2rem;
+}
+
+/* Bloques de detalles médicos */
+.detalles-medicos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+}
+
+.bloque-info {
+    background-color: #071324;
+    border: 1px solid var(--borde);
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radio-md);
+}
+
+.bloque-info.alerta-roja {
+    border-color: rgba(239, 68, 68, 0.45);
+    background: linear-gradient(160deg, rgba(239, 68, 68, 0.05) 0%, #071324 100%);
+}
+
+.bloque-info h3 {
+    font-size: 0.95rem;
+    color: var(--secundario);
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.bloque-info.alerta-roja h3 {
+    color: #f87171;
+}
+
+.bloque-info p {
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.pie-tarjeta-emergencia {
+    text-align: center;
+    border-top: 1px solid var(--borde);
+    padding-top: 1.2rem;
+    color: var(--texto-atenuado);
+    font-size: 0.8rem;
+}
+
+.pie-tarjeta-emergencia strong {
+    color: var(--secundario);
+}
+
+/* Adaptación para dispositivos móviles */
+@media (max-width: 650px) {
+    .perfil-paciente {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .acciones-llamada {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-llamada {
+        padding: 1rem;
+    }
+}

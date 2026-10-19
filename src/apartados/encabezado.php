@@ -14,8 +14,7 @@
         </a>
 
         <nav class="menu-navegacion">
-            <a href="index.php" class="enlace-nav activo">Inicio</a>
-            <a href="escanear_qr.php" class="enlace-nav">📷 Escanear QR</a>
+            <a href="index.php" class="enlace-nav">Inicio</a>
             <a href="login.php" class="enlace-nav">Acceso Tutor</a>
             <a href="emergencia.php?id=demo" class="boton-nav-emergencia">
                 <span class="indicador-pulso"></span> Probar Ficha

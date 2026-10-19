@@ -12,7 +12,11 @@
 </head>
 <body>
 
-    <?php include 'apartados/encabezado.php'; ?>
+    <?php 
+    if (file_exists('apartados/encabezado.php')) {
+        include 'apartados/encabezado.php';
+    }
+    ?>
 
     <main class="seccion-login">
         <div class="contenedor">
@@ -43,7 +47,11 @@
         </div>
     </main>
 
-    <?php include 'apartados/pie_pagina.php'; ?>
+    <?php 
+    if (file_exists('apartados/pie_pagina.php')) {
+        include 'apartados/pie_pagina.php';
+    }
+    ?>
 
 </body>
 </html>
