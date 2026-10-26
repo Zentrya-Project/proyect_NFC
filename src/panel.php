@@ -1,40 +1,132 @@
 <?php
 session_start();
 
-// Verificar autenticación
+// Conexión opcional a MySQL si existe el archivo
+if (file_exists(__DIR__ . '/conexion.php')) {
+    require_once __DIR__ . '/conexion.php';
+}
+
+// 1. Verificar autenticación
 if (!isset($_SESSION['tutor_logged_in']) || $_SESSION['tutor_logged_in'] !== true) {
     header("Location: login.php");
     exit();
 }
 
-// Cierre de sesión
+// 2. Cierre de sesión
 if (isset($_GET['logout'])) {
+    session_unset();
     session_destroy();
     header("Location: login.php");
     exit();
 }
 
 $mensaje_exito = '';
+$error = '';
+$id_pulsera = $_SESSION['id_pulsera'] ?? 'NFC-98231';
 
-// Procesar actualización de datos de la pulsera
+// 3. Procesar actualización de datos de la pulsera
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Aquí se conectaría con la base de datos MySQL en producción
-    $mensaje_exito = '¡Ficha médica actualizada correctamente! Los cambios se reflejarán inmediatamente al escanear la pulsera.';
+    $nombre = trim($_POST['nombre'] ?? '');
+    $edad = (int)($_POST['edad'] ?? 0);
+    $tipo_sangre = trim($_POST['tipo_sangre'] ?? '');
+    $tutor_nombre = trim($_POST['tutor_nombre'] ?? '');
+    $tutor_telefono = trim($_POST['tutor_telefono'] ?? '');
+    $condicion = trim($_POST['condicion'] ?? '');
+    $alergias = trim($_POST['alergias'] ?? '');
+    $medicamentos = trim($_POST['medicamentos'] ?? '');
+    $indicaciones = trim($_POST['indicaciones'] ?? '');
+
+    // Si la conexión a MySQL está activa
+    if (isset($pdo) && $pdo) {
+        try {
+            $stmtTutor = $pdo->prepare("UPDATE tutores SET nombre = :nombre, telefono = :telefono WHERE id = :tutor_id");
+            $stmtTutor->execute([
+                'nombre' => $tutor_nombre,
+                'telefono' => $tutor_telefono,
+                'tutor_id' => $_SESSION['tutor_id'] ?? 1
+            ]);
+
+            $stmtPaciente = $pdo->prepare("
+                INSERT INTO pacientes (id_pulsera, tutor_id, nombre, edad, tipo_sangre, condicion, alergias, medicamentos, indicaciones)
+                VALUES (:id_pulsera, :tutor_id, :nombre, :edad, :tipo_sangre, :condicion, :alergias, :medicamentos, :indicaciones)
+                ON DUPLICATE KEY UPDATE 
+                    nombre = VALUES(nombre),
+                    edad = VALUES(edad),
+                    tipo_sangre = VALUES(tipo_sangre),
+                    condicion = VALUES(condicion),
+                    alergias = VALUES(alergias),
+                    medicamentos = VALUES(medicamentos),
+                    indicaciones = VALUES(indicaciones)
+            ");
+            $stmtPaciente->execute([
+                'id_pulsera' => $id_pulsera,
+                'tutor_id' => $_SESSION['tutor_id'] ?? 1,
+                'nombre' => $nombre,
+                'edad' => $edad,
+                'tipo_sangre' => $tipo_sangre,
+                'condicion' => $condicion,
+                'alergias' => $alergias,
+                'medicamentos' => $medicamentos,
+                'indicaciones' => $indicaciones
+            ]);
+
+            $mensaje_exito = '¡Ficha médica actualizada correctamente! Los cambios se reflejarán inmediatamente al escanear la pulsera.';
+        } catch (Exception $e) {
+            $error = 'Error al actualizar: ' . $e->getMessage();
+        }
+    } else {
+        // Modo simulación local: guardar en la sesión los cambios realizados en la prueba
+        $_SESSION['tutor_nombre'] = $tutor_nombre;
+        $_SESSION['datos_paciente'] = [
+            'id_pulsera' => $id_pulsera,
+            'nombre' => $nombre,
+            'edad' => $edad,
+            'tipo_sangre' => $tipo_sangre,
+            'tutor_nombre' => $tutor_nombre,
+            'tutor_telefono' => $tutor_telefono,
+            'condicion' => $condicion,
+            'alergias' => $alergias,
+            'medicamentos' => $medicamentos,
+            'indicaciones' => $indicaciones
+        ];
+        $mensaje_exito = '¡Ficha médica actualizada correctamente! Los cambios se reflejarán inmediatamente al escanear la pulsera.';
+    }
 }
 
-// Datos cargados para editar
-$datos_actuales = [
-    'id_pulsera' => $_SESSION['id_pulsera'] ?? 'NFC-98231',
-    'nombre' => 'Don Juan Pérez Martínez',
-    'edad' => 74,
-    'tipo_sangre' => 'O+',
-    'condicion' => 'Alzheimer Leve / Hipertensión Arterial',
-    'alergias' => 'Penicilina, Sulfamidas',
-    'medicamentos' => 'Donepezilo 10mg (Por las mañanas), Losartán 50mg (Por las noches)',
-    'tutor_nombre' => 'María Pérez Martínez (Hija)',
-    'tutor_telefono' => '+524811234567',
-    'indicaciones' => 'Si se encuentra desorientado o asustado, háblele con voz pausada por su nombre, manténgalo en la sombra y contacte a su familiar inmediatamente.'
-];
+// 4. Datos cargados para editar (Carga desde BD, de la Sesión o por defecto)
+$datos_actuales = null;
+
+if (isset($pdo) && $pdo) {
+    try {
+        $stmt = $pdo->prepare("
+            SELECT p.*, t.nombre AS tutor_nombre, t.telefono AS tutor_telefono 
+            FROM pacientes p 
+            JOIN tutores t ON p.tutor_id = t.id 
+            WHERE p.id_pulsera = :id
+        ");
+        $stmt->execute(['id' => $id_pulsera]);
+        $datos_actuales = $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        $datos_actuales = null;
+    }
+}
+
+if (!$datos_actuales) {
+    $datos_actuales = $_SESSION['datos_paciente'] ?? [
+        'id_pulsera' => $id_pulsera,
+        'nombre' => 'Don Juan Pérez Martínez',
+        'edad' => 74,
+        'tipo_sangre' => 'O+',
+        'condicion' => 'Alzheimer Leve / Hipertensión Arterial',
+        'alergias' => 'Penicilina, Sulfamidas',
+        'medicamentos' => 'Donepezilo 10mg (Por las mañanas), Losartán 50mg (Por las noches)',
+        'tutor_nombre' => $_SESSION['tutor_nombre'] ?? 'María Pérez Martínez (Hija)',
+        'tutor_telefono' => '+524811234567',
+        'indicaciones' => 'Si se encuentra desorientado o asustado, háblele con voz pausada por su nombre, manténgalo en la sombra y contacte a su familiar inmediatamente.'
+    ];
+}
+
+$nombre_tutor_header = $_SESSION['tutor_nombre'] ?? $datos_actuales['tutor_nombre'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -64,10 +156,10 @@ $datos_actuales = [
             <div class="encabezado-panel">
                 <div>
                     <h1>Panel de Gestión de Ficha Médica</h1>
-                    <p>Bienvenido/a, <strong><?php echo htmlspecialchars($_SESSION['tutor_nombre']); ?></strong> | Pulsera Vinculada: <code><?php echo htmlspecialchars($datos_actuales['id_pulsera']); ?></code></p>
+                    <p>Bienvenido/a, <strong><?php echo htmlspecialchars($nombre_tutor_header); ?></strong> | Pulsera Vinculada: <code><?php echo htmlspecialchars($datos_actuales['id_pulsera']); ?></code></p>
                 </div>
                 <div class="acciones-cabecera-panel">
-                    <a href="emergencia.php?id=demo" target="_blank" class="boton-vista-previa">
+                    <a href="emergencia.php?id=<?php echo urlencode($datos_actuales['id_pulsera']); ?>" target="_blank" class="boton-vista-previa">
                         👁️ Probar Vista S.O.S.
                     </a>
                     <a href="panel.php?logout=1" class="boton-cerrar-sesion">Cerrar Sesión</a>
@@ -77,6 +169,12 @@ $datos_actuales = [
             <?php if ($mensaje_exito): ?>
                 <div class="alerta-exito-panel">
                     ✅ <?php echo htmlspecialchars($mensaje_exito); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($error): ?>
+                <div class="alerta-error-panel" style="background-color: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 0.8rem 1rem; border-radius: var(--radio-sm); font-size: 0.88rem; margin-bottom: 1.2rem;">
+                    ⚠️ <?php echo htmlspecialchars($error); ?>
                 </div>
             <?php endif; ?>
 
@@ -91,7 +189,7 @@ $datos_actuales = [
                         </div>
                         <div class="campo-grupo">
                             <label>Edad:</label>
-                            <input type="number" name="edad" value="<?php echo $datos_actuales['edad']; ?>" required>
+                            <input type="number" name="edad" value="<?php echo htmlspecialchars($datos_actuales['edad']); ?>" required>
                         </div>
                         <div class="campo-grupo">
                             <label>Tipo de Sangre:</label>

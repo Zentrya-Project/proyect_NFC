@@ -1,257 +1,136 @@
 /* ==========================================================================
-   ESTILOS DEL PANEL DE CONTROL DE CUIDADORES
+   ESTILOS DEL PANEL DE CONTROL DEL TUTOR (DARK TEAL)
    ========================================================================== */
 
 .seccion-panel {
-    padding: 2.5rem 0 4rem 0;
+    padding: clamp(2rem, 4vw, 3.5rem) 0;
+    background: linear-gradient(180deg, var(--fondo-cuerpo) 0%, #071324 100%);
     min-height: 80vh;
 }
 
-.cabecera-panel {
-    background-color: var(--superficie);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio-lg);
-    padding: 2rem 2.5rem;
+.encabezado-panel {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1.5rem;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-lg);
+    padding: 1.8rem 2.2rem;
     margin-bottom: 2rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    box-shadow: var(--sombra-sm);
 }
 
-.insignia-tutor {
-    display: inline-block;
-    background-color: rgba(0, 180, 216, 0.12);
-    border: 1px solid rgba(0, 180, 216, 0.3);
-    color: var(--primario);
-    padding: 0.3rem 0.9rem;
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-}
-
-.usuario-bienvenida h1 {
-    font-size: 1.8rem;
+.encabezado-panel h1 {
+    font-size: 1.6rem;
     color: var(--texto-principal);
     margin-bottom: 0.3rem;
+    font-weight: 800;
 }
 
-.usuario-bienvenida p {
+.encabezado-panel p {
     color: var(--texto-atenuado);
     font-size: 0.9rem;
 }
 
-.acciones-cabecera {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+.encabezado-panel code {
+    background: rgba(0, 180, 216, 0.15);
+    color: var(--primario);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radio-sm);
+    font-weight: 700;
 }
 
-.btn-ver-ficha-publica {
-    background: linear-gradient(135deg, var(--primario), #0077b6);
-    color: var(--fondo-cuerpo);
-    padding: 0.75rem 1.3rem;
+.acciones-cabecera-panel {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.boton-vista-previa {
+    background-color: rgba(0, 180, 216, 0.12);
+    color: var(--primario);
+    border: 1px solid rgba(0, 180, 216, 0.3);
+    padding: 0.65rem 1.2rem;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 700;
-    font-size: 0.88rem;
-    transition: var(--transicion);
-    white-space: nowrap;
-}
-
-.btn-ver-ficha-publica:hover {
-    box-shadow: var(--sombra-glow);
-    transform: translateY(-2px);
-}
-
-.btn-cerrar-sesion {
-    background-color: transparent;
-    border: 1px solid var(--borde);
-    color: var(--texto-atenuado);
-    padding: 0.75rem 1.2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
     font-size: 0.85rem;
     transition: var(--transicion);
 }
 
-.btn-cerrar-sesion:hover {
-    border-color: #f87171;
+.boton-vista-previa:hover {
+    background-color: var(--primario);
+    color: var(--fondo-cuerpo);
+}
+
+.boton-cerrar-sesion {
+    background-color: rgba(239, 68, 68, 0.12);
     color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 0.65rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: var(--transicion);
 }
 
-.alerta-exito {
-    background-color: rgba(22, 163, 74, 0.15);
-    border: 1px solid rgba(22, 163, 74, 0.4);
-    color: #4ade80;
-    padding: 1rem 1.5rem;
-    border-radius: var(--radio-md);
-    margin-bottom: 2rem;
-    font-weight: 600;
-    font-size: 0.95rem;
+.boton-cerrar-sesion:hover {
+    background-color: var(--alerta-rojo);
+    color: #ffffff;
 }
 
-/* ESTRUCTURA EN DOS COLUMNAS */
-.cuadricula-panel {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 2rem;
-    align-items: start;
+/* FORMULARIO Y BLOQUES EN TARJETAS */
+.formulario-panel-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
 }
 
-/* COLUMNA RESUMEN PACIENTE */
-.tarjeta-paciente-resumen {
+.tarjeta-panel-bloque {
     background-color: var(--superficie);
     border: 1px solid var(--borde);
     border-radius: var(--radio-lg);
-    padding: 2rem 1.5rem;
-    text-align: center;
+    padding: 2rem 2.2rem;
     box-shadow: var(--sombra-sm);
 }
 
-.badge-estado-pulsera {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background-color: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.3);
-    color: #4ade80;
-    padding: 0.35rem 0.9rem;
-    border-radius: 50px;
-    font-size: 0.78rem;
-    font-weight: 700;
+.tarjeta-panel-bloque h2 {
+    font-size: 1.2rem;
+    color: var(--secundario);
     margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--borde);
+    font-weight: 700;
 }
 
-.punto-verde {
-    width: 7px;
-    height: 7px;
-    background-color: #22c55e;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #22c55e;
+.grid-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
 }
 
-.foto-perfil-panel {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    border: 3px solid var(--primario);
-    object-fit: cover;
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     margin-bottom: 1rem;
 }
 
-.tarjeta-paciente-resumen h2 {
-    font-size: 1.25rem;
-    color: var(--texto-principal);
-    margin-bottom: 0.2rem;
+.campo-grupo:last-child {
+    margin-bottom: 0;
 }
 
-.id-pulsera {
-    font-size: 0.85rem;
-    color: var(--texto-atenuado);
-    margin-bottom: 1.5rem;
-}
-
-.id-pulsera strong {
-    color: var(--secundario);
-}
-
-.detalles-rapidos {
-    background-color: #071324;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio-md);
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-}
-
-.item-rapido {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-}
-
-.item-rapido span { color: var(--texto-atenuado); }
-.item-rapido strong { color: var(--texto-principal); }
-
-.caja-vinculacion-nfc {
-    border-top: 1px solid var(--borde);
-    padding-top: 1.2rem;
-    text-align: left;
-}
-
-.caja-vinculacion-nfc h4 {
-    font-size: 0.9rem;
-    color: var(--secundario);
-    margin-bottom: 0.4rem;
-}
-
-.caja-vinculacion-nfc p {
-    font-size: 0.78rem;
-    color: var(--texto-atenuado);
-    margin-bottom: 0.5rem;
-}
-
-.codigo-url-nfc {
-    display: block;
-    background-color: #071324;
-    border: 1px solid var(--borde);
-    padding: 0.5rem;
-    border-radius: var(--radio-sm);
-    color: var(--primario);
-    font-size: 0.75rem;
-    word-break: break-all;
-}
-
-/* FORMULARIO DE EDICIÓN DE DATOS */
-.tarjeta-formulario-panel {
-    background-color: var(--superficie);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio-lg);
-    padding: 2.2rem 2.5rem;
-    box-shadow: var(--sombra-sm);
-}
-
-.titulo-seccion-form {
-    border-bottom: 1px solid var(--borde);
-    padding-bottom: 1.2rem;
-    margin-bottom: 2rem;
-}
-
-.titulo-seccion-form h2 {
-    font-size: 1.4rem;
-    color: var(--texto-principal);
-    margin-bottom: 0.3rem;
-}
-
-.titulo-seccion-form p {
-    font-size: 0.88rem;
-    color: var(--texto-atenuado);
-}
-
-.form-edicion-paciente {
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-}
-
-.grupo-campo {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.grupo-campo label {
+.campo-grupo label {
     font-size: 0.88rem;
     font-weight: 600;
-    color: var(--secundario);
+    color: var(--texto-principal);
 }
 
-.grupo-campo input, .grupo-campo textarea {
+.campo-grupo input, 
+.campo-grupo textarea {
     background-color: #071324;
     border: 1px solid var(--borde);
     border-radius: var(--radio-sm);
@@ -260,45 +139,51 @@
     font-size: 0.95rem;
     outline: none;
     transition: var(--transicion);
+    width: 100%;
 }
 
-.grupo-campo input:focus, .grupo-campo textarea:focus {
+.campo-grupo input:focus, 
+.campo-grupo textarea:focus {
     border-color: var(--primario);
     box-shadow: 0 0 10px rgba(0, 180, 216, 0.2);
 }
 
-.btn-guardar-cambios {
+.acciones-guardar-panel {
+    text-align: right;
+    margin-top: 1rem;
+}
+
+.boton-guardar-cambios {
     background: linear-gradient(135deg, var(--primario), #0077b6);
     color: var(--fondo-cuerpo);
     border: none;
-    padding: 1rem 1.8rem;
+    padding: 1rem 2.5rem;
     border-radius: 50px;
-    font-weight: 700;
     font-size: 1rem;
+    font-weight: 800;
     cursor: pointer;
-    transition: var(--transicion);
-    margin-top: 1rem;
-    align-self: flex-start;
-}
-
-.btn-guardar-cambios:hover {
-    transform: translateY(-2px);
     box-shadow: var(--sombra-glow);
+    transition: var(--transicion);
 }
 
-/* RESPONSIVO */
-@media (max-width: 900px) {
-    .cuadricula-panel {
-        grid-template-columns: 1fr;
-    }
+.boton-guardar-cambios:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 180, 216, 0.5);
+    color: #ffffff;
+}
 
-    .cabecera-panel {
+@media (max-width: 768px) {
+    .encabezado-panel {
         flex-direction: column;
-        align-items: flex-start;
+        text-align: center;
+    }
+    
+    .acciones-cabecera-panel {
+        width: 100%;
+        justify-content: center;
     }
 
-    .acciones-cabecera {
+    .boton-guardar-cambios {
         width: 100%;
-        justify-content: space-between;
     }
 }
