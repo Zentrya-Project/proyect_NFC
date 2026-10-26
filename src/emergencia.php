@@ -30,14 +30,14 @@ if (!$paciente && ($id_paciente === 'demo' || $id_paciente === 'nfc-98231')) {
     $paciente = [
         'id_pulsera' => 'NFC-98231',
         'nombre' => 'Don Juan Pérez Martínez',
-        'edad' => 74,
+        'edad' => 70,
         'tipo_sangre' => 'O+',
         'foto' => 'https://ui-avatars.com/api/?name=Juan+Perez&background=00b4d8&color=060d17&size=150',
         'condicion' => 'Alzheimer Leve / Hipertensión',
         'alergias' => 'Penicilina, Sulfa',
         'medicamentos' => 'Donepezilo 10mg (Mañana), Losartán 50mg (Noche)',
-        'tutor_nombre' => 'María Pérez (Hija)',
-        'tutor_telefono' => '+524811234567',
+        'tutor_nombre' => 'Nicolas Pérez (Hijo)',
+        'tutor_telefono' => '+524813310661',
         'indicaciones' => 'Si se encuentra desorientado, hablarle con voz pausada y mantenerlo en la sombra.'
     ];
 }
