@@ -35,5 +35,5 @@ INSERT INTO `tutores` (`id`, `nombre`, `correo`, `password`, `telefono`) VALUES
 ON DUPLICATE KEY UPDATE `id`=`id`;
 
 INSERT INTO `pacientes` (`id_pulsera`, `tutor_id`, `nombre`, `edad`, `tipo_sangre`, `condicion`, `alergias`, `medicamentos`, `indicaciones`) VALUES
-('NFC-98231', 1, 'Don Juan Pérez Martínez', 74, 'O+', 'Alzheimer Leve / Hipertensión Arterial', 'Penicilina, Sulfamidas', 'Donepezilo 10mg (Por las mañanas), Losartán 50mg (Por las noches)', 'Si se encuentra desorientado o asustado, háblele con voz pausada por su nombre, manténgalo en la sombra y contacte a su familiar inmediatamente.')
+('NFC-98231', 1, 'Don Juan Pérez Martínez', 60, 'O+', 'Alzheimer Leve / Hipertensión Arterial', 'Penicilina, Sulfamidas', 'Donepezilo 10mg (Por las mañanas), Losartán 50mg (Por las noches)', 'Si se encuentra desorientado o asustado, háblele con voz pausada por su nombre, manténgalo en la sombra y contacte a su familiar inmediatamente.')
 ON DUPLICATE KEY UPDATE `id_pulsera`=`id_pulsera`;
