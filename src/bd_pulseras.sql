@@ -29,11 +29,20 @@ CREATE TABLE IF NOT EXISTS `pacientes` (
   FOREIGN KEY (`tutor_id`) REFERENCES `tutores`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Datos de prueba por defecto (Demo)
+-- Datos de prueba por defecto (Demo) con actualización de valores si ya existen
 INSERT INTO `tutores` (`id`, `nombre`, `correo`, `password`, `telefono`) VALUES
 (1, 'María Pérez Martínez', 'tutor@ejemplo.com', '123456', '+524813310661')
-ON DUPLICATE KEY UPDATE `id`=`id`;
+ON DUPLICATE KEY UPDATE 
+  `nombre` = VALUES(`nombre`),
+  `telefono` = VALUES(`telefono`);
 
 INSERT INTO `pacientes` (`id_pulsera`, `tutor_id`, `nombre`, `edad`, `tipo_sangre`, `condicion`, `alergias`, `medicamentos`, `indicaciones`) VALUES
 ('NFC-98231', 1, 'Don Juan Pérez Martínez', 60, 'O+', 'Alzheimer Leve / Hipertensión Arterial', 'Penicilina, Sulfamidas', 'Donepezilo 10mg (Por las mañanas), Losartán 50mg (Por las noches)', 'Si se encuentra desorientado o asustado, háblele con voz pausada por su nombre, manténgalo en la sombra y contacte a su familiar inmediatamente.')
-ON DUPLICATE KEY UPDATE `id_pulsera`=`id_pulsera`;
+ON DUPLICATE KEY UPDATE 
+  `nombre` = VALUES(`nombre`),
+  `edad` = VALUES(`edad`),
+  `tipo_sangre` = VALUES(`tipo_sangre`),
+  `condicion` = VALUES(`condicion`),
+  `alergias` = VALUES(`alergias`),
+  `medicamentos` = VALUES(`medicamentos`),
+  `indicaciones` = VALUES(`indicaciones`);
